@@ -10,7 +10,7 @@ See [AGENTS.md](AGENTS.md) for commands and [docs/](docs/) for vision, architect
 
 ## License
 
-<!-- TODO(bootstrap): <SPDX-ID> © <YEAR> <HOLDER>, see [LICENSE](LICENSE). -->
+<!-- TODO(license): <SPDX-ID> © <YEAR> <HOLDER>, see [LICENSE](LICENSE). -->
 
 ## Using this template
 
@@ -39,6 +39,9 @@ A technology-agnostic starter for AI-assisted projects.
 | `.claude/agents/reviewer.md` | Review subagent |
 | `docs/` | Vision, architecture, conventions, glossary, ADRs, plans |
 | `.github/` | Issue/PR templates, CI (secret scan + stack placeholder) |
+| `.template/` | Template version and changelog (removed by `/bootstrap`) |
+
+When you change the template itself, bump `.template/VERSION` and add an entry to `.template/CHANGELOG.md`.
 
 ### Adding other AI tools later
 

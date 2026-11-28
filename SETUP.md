@@ -21,24 +21,26 @@ Write the answers down; Claude will ask for them in step 3.
 
 ## 2. Create the repository
 
+- [ ] 🧑 Prerequisites: `git`, Claude Code, and the GitHub CLI, authenticated (`brew install gh && gh auth login`).
 - [ ] 🧑 Create from the template and clone:
   ```sh
   gh repo create <OWNER>/<REPO> --template <TEMPLATE_OWNER>/template_repository --private --clone
   cd <REPO>
   ```
   (or GitHub UI: **Use this template → Create a new repository**)
-- [ ] 🧑 Delete the template's own plan: `rm -r docs/plans/2026*` (keep `docs/plans/.gitkeep`).
 - [ ] 🧑 Start Claude Code in the folder: `claude`
 
 ## 3. Bootstrap (identity, license, stack)
 
 - [ ] 🤖 Run `/bootstrap` and answer the questions from step 1.
+  It ticks the boxes below as it goes. If it gets interrupted, run `/bootstrap` again: it skips finished steps and resumes.
 - [ ] 🧑 Check that it produced:
+  - [ ] Template files reset: `.template/` removed, template plans removed from `docs/plans/`
   - [ ] `README.md`, `AGENTS.md`, `docs/vision.md`, `docs/glossary.md` filled in (no `TODO(bootstrap)` left: `grep -rn "TODO(bootstrap)" .`)
   - [ ] `LICENSE` with the right holder and year
-  - [ ] `docs/adr/0002-*.md` recording the stack choice
-  - [ ] Project scaffold, one passing test, linter/formatter config
-  - [ ] Real steps in `.github/workflows/ci.yml`
+  - [ ] `docs/adr/0001-*.md` dated today; `docs/adr/0002-*.md` recording the stack choice and template version
+  - [ ] Project scaffold, one passing test, linter/formatter config, `.editorconfig` adapted to the language
+  - [ ] Real steps in `.github/workflows/ci.yml`, with actions pinned to commit SHAs
   - [ ] Build, test and lint commands all pass
 
 ## 4. Developer environment

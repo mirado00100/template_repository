@@ -31,6 +31,7 @@ A technology- and language-agnostic GitHub template repository for new, mainly A
 .
 ├── README.md                      # Project placeholder + "using this template"
 ├── SETUP.md                       # One-time checklist: template → usable project (deleted at the end)
+├── .template/                     # Template-only: VERSION + CHANGELOG (deleted by /bootstrap)
 ├── AGENTS.md                      # AI instructions (tool-agnostic source of truth)
 ├── CLAUDE.md                      # @AGENTS.md + Claude-specific notes
 ├── .claude/
@@ -70,6 +71,19 @@ A technology- and language-agnostic GitHub template repository for new, mainly A
 6. [x] Create generic dotfiles.
 7. [ ] User: review, commit, push, then enable **Settings → Template repository** on GitHub.
 8. [ ] User: test by creating a throwaway project from the template and running `/bootstrap`.
+
+## Review fixes (2026-11-28)
+
+1. [x] Secret deny rules list real secret files instead of `.env.*`, so `.env.example` stays readable.
+2. [x] Template-only content: `/bootstrap` empties `docs/plans/` (keeps `.gitkeep`) and deletes `.template/`, so there is no date-based `rm`.
+3. [x] `/bootstrap` adapts `.editorconfig` to the language.
+4. [x] Template versioning: `.template/VERSION` + `CHANGELOG.md`; version recorded in each project's ADR-0002.
+5. [x] ADR-0001 date is a `TODO(bootstrap)` placeholder, set at bootstrap.
+6. [x] CI actions pinned to commit SHAs (checkout v7.0.1, gitleaks-action v3.0.0); `/bootstrap` pins new ones the same way.
+7. [x] `reviewer` agent runs with `permissionMode: plan` and is limited to read-only git commands.
+8. [x] `/bootstrap` is resumable: each step has a *Done when* check, and it ticks SETUP.md as it goes.
+
+Still to do: an end-to-end dry run on a throwaway project.
 
 ## Later / out of scope
 

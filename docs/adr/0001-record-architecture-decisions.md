@@ -1,7 +1,7 @@
 # 0001. Record architecture decisions
 
 - **Status:** Accepted
-- **Date:** 2026-11-28
+- **Date:** YYYY-MM-DD <!-- TODO(bootstrap): project creation date -->
 
 ## Context
 
