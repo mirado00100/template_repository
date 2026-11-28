@@ -1,7 +1,7 @@
 # New Project Setup
 
 Follow this once, top to bottom, when creating a project from this template.
-Tick each box as you go. When everything is done, delete this file (step 9.4).
+Tick each box as you go. When everything is done, delete this file (last box of step 10).
 
 **Legend:** 🧑 = you (manual) · 🤖 = Claude (ask it, or it's done by a command) · ⏭️ = skip if not applicable
 
@@ -36,14 +36,28 @@ Write the answers down; Claude will ask for them in step 3.
   It ticks the boxes below as it goes. If it gets interrupted, run `/bootstrap` again: it skips finished steps and resumes.
 - [ ] 🧑 Check that it produced:
   - [ ] Template files reset: `.template/` removed, template plans removed from `docs/plans/`
-  - [ ] `README.md`, `AGENTS.md`, `docs/vision.md`, `docs/glossary.md` filled in (no `TODO(bootstrap)` left: `grep -rn "TODO(bootstrap)" .`)
+  - [ ] `README.md`, `AGENTS.md`, `docs/vision.md`, `docs/glossary.md` filled in. No placeholder left, so this prints nothing:
+    `grep -rn --exclude-dir=.git --exclude=SETUP.md -e "TODO(bootstrap)" -e "TODO(license)" .`
   - [ ] `LICENSE` with the right holder and year
   - [ ] `docs/adr/0001-*.md` dated today; `docs/adr/0002-*.md` recording the stack choice and template version
   - [ ] Project scaffold, one passing test, linter/formatter config, `.editorconfig` adapted to the language
   - [ ] Real steps in `.github/workflows/ci.yml`, with actions pinned to commit SHAs
   - [ ] Build, test and lint commands all pass
 
-## 4. Developer environment
+## 4. First commit & push
+
+Do this **before** any branch protection (step 7): rulesets would block direct pushes to `main`, and required status checks can only be selected after CI has run once.
+
+- [ ] 🧑 Commit and push the bootstrapped project:
+  ```sh
+  git add -A
+  git commit -m "chore: bootstrap project from template"
+  git push -u origin main
+  ```
+- [ ] 🧑 Confirm CI is green: `gh run watch` (or the repo's **Actions** tab). Fix failures before continuing.
+- [ ] 🧑 From now on, work on branches and open PRs (see `docs/conventions.md`).
+
+## 5. Developer environment
 
 Ask Claude for each of these: *"Add … for our stack."*
 
@@ -54,12 +68,12 @@ Ask Claude for each of these: *"Add … for our stack."*
 - [ ] 🤖 **Config & secrets**: list every variable in `.env.example`, and document how config is loaded in `docs/architecture.md`.
 - [ ] 🤖 **Auto-format hook**: add a `PostToolUse` hook in `.claude/settings.json` that runs the formatter after edits.
 
-## 5. Architecture
+## 6. Architecture
 
 - [ ] 🤖 Complete `docs/architecture.md`: components, diagram, directory layout, key flows, external services.
 - [ ] 🤖 One ADR per non-obvious choice (`/adr <title>`): database, auth, hosting, API style…
 
-## 6. Team & organization ⏭️ (skip if solo)
+## 7. Team & organization ⏭️ (skip if solo)
 
 - [ ] 🧑 **Teams**: create them and grant repo access:
   ```sh
@@ -75,14 +89,14 @@ Ask Claude for each of these: *"Add … for our stack."*
 - [ ] 🤖 **PR template**: add sections for risk, rollback and screenshots to `.github/pull_request_template.md`.
 - [ ] 🧑 **Branch protection**: *Settings → Rules → Rulesets → New branch ruleset* targeting `main`:
   - [ ] Require a pull request (1+ approval, CODEOWNERS review)
-  - [ ] Require status checks: `secret-scan`, `stack` (or your renamed CI jobs)
+  - [ ] Require status checks: `secret-scan`, `stack` (or your renamed CI jobs). They only appear in the list once CI has run (step 4).
   - [ ] Block force pushes and deletion
 - [ ] 🧑 **Repo settings**: *Settings → General*: allow squash merge only (optional), auto-delete head branches.
 - [ ] 🧑 **Labels / board** ⏭️: `gh label create <name> --color <hex>`, plus a GitHub Project for tracking.
 - [ ] 🤖 **Shared AI settings**: agree which permissions/hooks go in `.claude/settings.json` (committed) vs `settings.local.json` (personal).
 - [ ] 🧑 **Public projects only** ⏭️: add `SECURITY.md` and `CODE_OF_CONDUCT.md` (*Insights → Community Standards* suggests them).
 
-## 7. CI/CD & quality
+## 8. CI/CD & quality
 
 - [ ] 🤖 **Dependency updates**: `.github/dependabot.yml` for the package ecosystem **and** `github-actions`.
 - [ ] 🧑 **Security features**: *Settings → Advanced Security*: enable Dependabot alerts, secret scanning, code scanning (CodeQL) where available.
@@ -96,14 +110,14 @@ Ask Claude for each of these: *"Add … for our stack."*
 - [ ] 🤖 **Deploy workflow** ⏭️: `.github/workflows/deploy.yml` for the chosen hosting.
 - [ ] 🤖 **Releases** ⏭️: SemVer + changelog, e.g. release-please (works with Conventional Commits).
 
-## 8. Operations ⏭️ (once something runs somewhere)
+## 9. Operations ⏭️ (once something runs somewhere)
 
 - [ ] 🧑 Hosting account, domain/DNS, monitoring and error tracking. Note each in `docs/architecture.md` → *External dependencies*.
 - [ ] 🤖 `docs/runbook.md`: how to deploy, roll back, read logs, and handle common incidents.
 
-## 9. Verify & go
+## 10. Verify & go
 
 - [ ] 🧑 Fresh-clone test: clone into a temp folder and follow only the README. Does it build, test and run?
-- [ ] 🧑 First commit and push; confirm CI is green on GitHub.
+- [ ] 🧑 Push the setup changes through a PR and confirm CI is green and branch protection behaves as expected.
 - [ ] 🧑 Open a first real issue (Feature template) and run `/task #<number>` end to end, including the `reviewer` agent.
 - [ ] 🧑 Delete this file: `git rm SETUP.md`, and remove its mention from `README.md`.
