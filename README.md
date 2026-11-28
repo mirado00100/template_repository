@@ -25,7 +25,7 @@ A technology-agnostic starter for AI-assisted projects.
 1. On GitHub, click **Use this template** → **Create a new repository**.
 2. Clone it and open Claude Code in the folder.
 3. Run `/bootstrap`. Claude will ask about the project and stack, fill in the docs, set up tooling and CI, and verify that build/test/lint work.
-4. Continue with the rest of `SETUP.md` (dev environment, team, CI/CD, operations).
+4. Finish `SETUP.md`: first push, then protect `main`.
 
 ### What's inside
 
@@ -36,12 +36,8 @@ A technology-agnostic starter for AI-assisted projects.
 | `.claude/commands/` | `/bootstrap`, `/adr`, `/task` |
 | `.claude/agents/reviewer.md` | Review subagent |
 | `docs/` | Vision, architecture, conventions, glossary, ADRs, plans |
-| `.github/` | Issue/PR templates, CI (secret scan + stack placeholder) |
+| `.github/` | Issue/PR templates, CI (stack placeholder) |
 | `.github/CODEOWNERS` | Code owners (filled by `/bootstrap`; every project has owners) |
-| `.template/` | Template version and changelog (removed by `/bootstrap`) |
+| `.template/` | Template version, changelog and design plans (removed by `/bootstrap`) |
 
-When you change the template itself, bump `.template/VERSION` and add an entry to `.template/CHANGELOG.md`.
-
-### Adding other AI tools later
-
-Keep `AGENTS.md` as the single source of truth and add thin pointer files, for example `.github/copilot-instructions.md` or `.cursor/rules/`, that reference it.
+When you change the template itself, bump `.template/VERSION`, add an entry to `.template/CHANGELOG.md`, and keep its plans in `.template/plans/`.

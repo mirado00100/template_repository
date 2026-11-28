@@ -1,7 +1,17 @@
 # Template changelog
 
 Changes to the template itself. Bump `.template/VERSION` with each release (SemVer).
-This folder is deleted by `/bootstrap` in new projects; the version is recorded in their ADR-0002.
+This folder is deleted by `/bootstrap` in new projects; the version is recorded in their stack ADR (0001 since v0.3.0).
+
+## 0.3.0 (2026-11-28)
+
+- Simplified (~850 → ~500 lines): SETUP.md reduced to create → bootstrap → first push → protect `main`;
+  `/bootstrap` is linear (no Done-when/resume machinery) and deletes `.template/` at clean-up.
+- Template plans moved to `.template/plans/`, so new projects start with an empty `docs/plans/`.
+- Removed: ADR-0001 meta-ADR (the stack ADR is now 0001), gitleaks `secret-scan` job
+  (SETUP.md points to GitHub secret scanning/push protection), `ISSUE_TEMPLATE/config.yml`,
+  README "Adding other AI tools", the duplicate Documentation section in conventions.md,
+  and the "Key flows"/"External dependencies" stubs in architecture.md.
 
 ## 0.2.0 (2026-11-28)
 

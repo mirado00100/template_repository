@@ -18,9 +18,3 @@
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
   `type(scope): summary` with types such as `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 - Keep commits focused; one logical change per commit.
-
-## Documentation
-
-- Structural or behavioral changes update `docs/` in the same change.
-- New dependency or architectural choice → ADR in `docs/adr/`.
-- Plans go in `docs/plans/yyyymm/yyyymmdd_<name>_plan.md`.

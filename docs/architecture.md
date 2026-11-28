@@ -26,11 +26,3 @@ flowchart LR
 | Path | Content |
 |---|---|
 | | |
-
-## Key flows
-
-Describe the 2–3 most important flows (request lifecycle, data pipeline…).
-
-## External dependencies
-
-Third-party services, APIs, and why they're used.
