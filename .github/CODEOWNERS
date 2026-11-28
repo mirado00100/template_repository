@@ -1,0 +1,7 @@
+# TODO(bootstrap): replace with this project's owners: GitHub users (@user) or teams (@org/team).
+# Owners need write access to the repo. Later lines take precedence over earlier ones;
+# the per-path lines below are examples of overrides.
+*           @mirado00100
+/docs/adr/  @mirado00100
+/.github/   @mirado00100
+/.claude/   @mirado00100

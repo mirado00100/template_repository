@@ -5,7 +5,7 @@ Tick each box as you go. When everything is done, delete this file (last box of 
 
 **Legend:** 🧑 = you (manual) · 🤖 = Claude (ask it, or it's done by a command) · ⏭️ = skip if not applicable
 
-Replace in commands: `<OWNER>` (user or org), `<REPO>`, `<ORG>`, `<TEAM>`.
+Replace in commands: `<OWNER>` (user or org), `<REPO>`, `<ORG>`, `<TEAM>`, `<USER>`.
 
 ---
 
@@ -17,14 +17,14 @@ Write the answers down; Claude will ask for them in step 3.
 - [ ] 🧑 **Visibility:** private or public?
 - [ ] 🧑 **License:** MIT / Apache-2.0 / GPL / proprietary / none yet.
 - [ ] 🧑 **Stack:** language, framework, package manager, database, hosting. If unsure, Claude will propose options.
-- [ ] 🧑 **People:** solo, or which teams/devs, and who reviews what?
+- [ ] 🧑 **People:** which devs/teams (yours, a client's, collaborators), and who reviews what? This becomes `.github/CODEOWNERS`.
 
 ## 2. Create the repository
 
 - [ ] 🧑 Prerequisites: `git`, Claude Code, and the GitHub CLI, authenticated (`brew install gh && gh auth login`).
 - [ ] 🧑 Create from the template and clone:
   ```sh
-  gh repo create <OWNER>/<REPO> --template <TEMPLATE_OWNER>/template_repository --private --clone
+  gh repo create <OWNER>/<REPO> --template mirado00100/template_repository --private --clone
   cd <REPO>
   ```
   (or GitHub UI: **Use this template → Create a new repository**)
@@ -37,8 +37,9 @@ Write the answers down; Claude will ask for them in step 3.
 - [ ] 🧑 Check that it produced:
   - [ ] Template files reset: `.template/` removed, template plans removed from `docs/plans/`
   - [ ] `README.md`, `AGENTS.md`, `docs/vision.md`, `docs/glossary.md` filled in. No placeholder left, so this prints nothing:
-    `grep -rn --exclude-dir=.git --exclude=SETUP.md -e "TODO(bootstrap)" -e "TODO(license)" .`
+    `grep -rn --exclude-dir=.git --exclude=SETUP.md --exclude=bootstrap.md -e "TODO(bootstrap)" -e "TODO(license)" .`
   - [ ] `LICENSE` with the right holder and year
+  - [ ] `.github/CODEOWNERS` lists the right owners (users or `@org/team`)
   - [ ] `docs/adr/0001-*.md` dated today; `docs/adr/0002-*.md` recording the stack choice and template version
   - [ ] Project scaffold, one passing test, linter/formatter config, `.editorconfig` adapted to the language
   - [ ] Real steps in `.github/workflows/ci.yml`, with actions pinned to commit SHAs
@@ -73,22 +74,19 @@ Ask Claude for each of these: *"Add … for our stack."*
 - [ ] 🤖 Complete `docs/architecture.md`: components, diagram, directory layout, key flows, external services.
 - [ ] 🤖 One ADR per non-obvious choice (`/adr <title>`): database, auth, hosting, API style…
 
-## 7. Team & organization ⏭️ (skip if solo)
+## 7. Team & organization
 
-- [ ] 🧑 **Teams**: create them and grant repo access:
+- [ ] 🧑 **Teams** ⏭️ (organization repos only): create them and grant repo access:
   ```sh
   gh api orgs/<ORG>/teams -f name=<TEAM> -f privacy=closed
   gh api -X PUT orgs/<ORG>/teams/<TEAM>/repos/<ORG>/<REPO> -f permission=push
   ```
-- [ ] 🤖 **CODEOWNERS**: create `.github/CODEOWNERS` mapping paths to teams, e.g.
-  ```
-  *          @<ORG>/maintainers
-  /docs/adr/ @<ORG>/maintainers
-  ```
+- [ ] 🧑 **Collaborators** ⏭️ (personal repos): `gh api -X PUT repos/<OWNER>/<REPO>/collaborators/<USER> -f permission=push`
+- [ ] 🧑 **CODEOWNERS access**: every owner in `.github/CODEOWNERS` has write access. GitHub ignores owners without it; check for errors on the file's page on GitHub.
 - [ ] 🤖 **CONTRIBUTING.md**: local setup, branch naming, PR flow, review expectations (from `docs/conventions.md`).
 - [ ] 🤖 **PR template**: add sections for risk, rollback and screenshots to `.github/pull_request_template.md`.
 - [ ] 🧑 **Branch protection**: *Settings → Rules → Rulesets → New branch ruleset* targeting `main`:
-  - [ ] Require a pull request (1+ approval, CODEOWNERS review)
+  - [ ] Require a pull request (1+ approval, CODEOWNERS review). If you are the only code owner, set approvals to 0 **and** turn off *Require review from Code Owners* (or add yourself to the bypass list), since you can't approve your own PRs. Turn it back on when a second owner joins.
   - [ ] Require status checks: `secret-scan`, `stack` (or your renamed CI jobs). They only appear in the list once CI has run (step 4).
   - [ ] Block force pushes and deletion
 - [ ] 🧑 **Repo settings**: *Settings → General*: allow squash merge only (optional), auto-delete head branches.

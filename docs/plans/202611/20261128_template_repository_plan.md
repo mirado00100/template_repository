@@ -13,7 +13,7 @@ A technology- and language-agnostic GitHub template repository for new, mainly A
 | AI tools | Claude first, others later | `AGENTS.md` is the source of truth; `CLAUDE.md` imports it with `@AGENTS.md` and adds Claude-specific notes only |
 | Hosting | GitHub for now | Ship `.github/` (issue/PR templates, generic CI) |
 | Template updates | New projects only | Plain GitHub "template repository"; no Copier/cruft |
-| Team size | Solo for now | Light PR template, no CODEOWNERS, simple branching |
+| Team size | Me + clients/collaborators; always team (v0.2.0) | `.github/CODEOWNERS` shipped and filled by `/bootstrap`; light PR template, simple branching |
 | License / copyright | Chosen per project | No LICENSE in the template; `/bootstrap` asks for the license, holder and year and writes `LICENSE` |
 
 ## Principles
@@ -54,6 +54,7 @@ A technology- and language-agnostic GitHub template repository for new, mainly A
 ├── .github/
 │   ├── ISSUE_TEMPLATE/{feature.md,bug.md,config.yml}
 │   ├── pull_request_template.md
+│   ├── CODEOWNERS                 # Code owners, filled by /bootstrap
 │   └── workflows/ci.yml           # Secret scan + stack placeholder job
 ├── .editorconfig
 ├── .gitattributes
@@ -88,5 +89,5 @@ Still to do: an end-to-end dry run on a throwaway project.
 ## Later / out of scope
 
 - Multi-tool support beyond AGENTS.md (Cursor rules, Copilot instructions): add thin files that point to `AGENTS.md`.
-- Team mode: CODEOWNERS, branch protection, stricter PR template.
+- Team mode extras: stricter PR template, CONTRIBUTING.md, dependabot (still SETUP.md steps). See `20261128_template_review_fixes_plan.md`.
 - Template sync to existing projects (Copier), if needed.
