@@ -52,9 +52,10 @@ Each standard is a folder with two files that share rule IDs:
 Format of `rules.md`:
 
 - Header: `Applies to:` (versions) and `Last reviewed:` (date).
-- One line per rule, imperative: `CS-012: Use async all the way down; never call .Result or .Wait().`
+- One line per rule, imperative, tagged with the principle it serves (`[Simple]`, `[Clear]`, `[Robust]` or `[Testable]`):
+  `- **CS-012** [Robust] Use async all the way down; never call .Result or .Wait().`
 - Optionally, an indented example of at most 3 lines under a rule.
-- Each rule links to a principle: `[Simple]`, `[Clear]`, `[Robust]` or `[Testable]`.
+- `why.md` explains each rule under a `### CS-012` heading.
 - Soft cap: about 40 rules or 200 lines. Above it, split the file or move rules into tool configs.
 - IDs are never reused. A deprecated rule is struck through (`~~CS-007: …~~`), not renumbered.
 - Coding standards end with two sections: **Required config** and **Delete with this stack**.
