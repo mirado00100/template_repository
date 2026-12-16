@@ -50,4 +50,4 @@ Changes to the template itself, newest first. Each entry matches a tag `template
 
 | Version | Changes |
 |---|---|
-| template-v2026.12.16 | Initial skeleton: license, setup files, documentation stubs, AI harness, root configs. Standards: general, structure, workflow, documentation, ai-harness. |
+| template-v2026.12.16 | Initial skeleton: license, setup files, documentation stubs, AI harness, root configs. Standards: general, structure, workflow, documentation, ai-harness, csharp, dotnet, sql. |

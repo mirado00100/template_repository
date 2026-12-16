@@ -51,7 +51,7 @@ Each standard is a folder with two files that share rule IDs:
 
 Format of `rules.md`:
 
-- Header: `Applies to:` (versions) and `Last reviewed:` (date).
+- Header: `Applies to:` (versions), `Depends on:` (coding standards only) and `Last reviewed:` (date).
 - One line per rule, imperative, tagged with the principle it serves (`[Simple]`, `[Clear]`, `[Robust]` or `[Testable]`):
   `- **CS-012** [Robust] Use async all the way down; never call .Result or .Wait().`
 - Optionally, an indented example of at most 3 lines under a rule.
