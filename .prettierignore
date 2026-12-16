@@ -1,0 +1,7 @@
+# Generated or vendored files
+dist/
+build/
+coverage/
+.angular/
+.expo/
+CHANGELOG.md

@@ -1,27 +1,66 @@
-# --- Secrets ---
+# Sections marked [stack: x] are deleted with that stack (see TEMPLATE.md).
+
+# OS and editors -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# Secrets (never commit) ---------------------------------------------------
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.pfx
 secrets/
 
-# --- Claude Code (personal) ---
+# Claude Code personal settings ---------------------------------------------
 .claude/settings.local.json
 CLAUDE.local.md
 
-# --- OS ---
-.DS_Store
-Thumbs.db
+# [stack: dotnet] ----------------------------------------------------------
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage*.xml
+appsettings.*.local.json
+# [/stack: dotnet] ---------------------------------------------------------
 
-# --- Editors ---
-.idea/
-.vscode/*
-!.vscode/extensions.json
-*.swp
+# [stack: javascript] ------------------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+.eslintcache
+.stylelintcache
+# [/stack: javascript] -----------------------------------------------------
 
-# --- Logs / temp ---
-*.log
-tmp/
+# [stack: angular] ---------------------------------------------------------
+.angular/
+# [/stack: angular] --------------------------------------------------------
 
-# --- Stack-specific (added by /bootstrap) ---
+# [stack: react-native] ----------------------------------------------------
+.expo/
+expo-env.d.ts
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.keystore
+*.mobileprovision
+# [/stack: react-native] ---------------------------------------------------
+
+# [stack: playwright] ------------------------------------------------------
+test-results/
+playwright-report/
+# [/stack: playwright] -----------------------------------------------------

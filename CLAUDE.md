@@ -1,7 +1,11 @@
 @AGENTS.md
 
-## Claude Code specifics
+## Claude Code
 
-- Project slash commands: `/bootstrap` (first session only), `/adr`, `/task`.
-- Use the `reviewer` subagent to review changes before finishing a task.
-- Shared settings are in `.claude/settings.json`; personal overrides go in `.claude/settings.local.json` (git-ignored).
+- Standards load automatically through `.claude/rules/`: `general` and `workflow` at session
+  start, the others when you open a matching file. When a pointer tells you to read a standard,
+  read it before editing.
+- Path-scoped files in `.claude/rules/` must not use `@` imports: imports load at session start
+  and would defeat the path scoping. Write a "read this file" sentence instead.
+- Shared permissions live in `.claude/settings.json`; personal overrides go in
+  `.claude/settings.local.json` (not committed).

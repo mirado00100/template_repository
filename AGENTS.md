@@ -1,44 +1,49 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repository. Keep this file short; details live in `docs/`.
+Instructions for AI coding agents working in this repository.
 
-<!-- TODO(bootstrap): run /bootstrap to fill the placeholders below, then delete this comment. -->
+## Project overview
 
-## Project
-
-**<PROJECT_NAME>**: <one-sentence description>.
-See [docs/vision.md](docs/vision.md) for the problem, users and non-goals.
+<!-- TODO: What the project is, its apps (api, web, mobile), and where each lives. -->
 
 ## Commands
 
-The feedback loop. Run these before declaring a task done.
+<!-- TODO: Replace with the project's real commands. -->
 
-| Purpose | Command |
+| Task | Command |
 |---|---|
-| Install | `<TODO>` |
-| Build | `<TODO>` |
-| Test | `<TODO>` |
-| Lint / format | `<TODO>` |
-| Run locally | `<TODO>` |
+| Build | |
+| Test | |
+| Lint / format | |
+| Run locally | |
 
-## Where things live
+## Standards map
 
-| Path | Content |
+Always follow [general](docs/standards/general/rules.md) and [workflow](docs/standards/workflow/rules.md).
+Before working on a file, read the standards for its type:
+
+| Files | Read |
 |---|---|
-| `docs/vision.md` | What and why |
-| `docs/architecture.md` | Stack, components, data flow |
-| `docs/conventions.md` | Code style, naming, git workflow |
-| `docs/glossary.md` | Domain terms, so use them consistently |
-| `docs/adr/` | Architecture decisions. Read before proposing to change a settled choice |
-| `docs/plans/yyyymm/` | Implementation plans (`yyyymmdd_name_plan.md`) |
+| `*.cs`, `*.csproj`, `*.sln`, `*.slnx` | `docs/standards/coding/csharp/rules.md`, `docs/standards/coding/dotnet/rules.md` |
+| `*.sql`, EF Core migrations | `docs/standards/coding/sql/rules.md` |
+| `*.html` | `docs/standards/coding/html/rules.md` |
+| `*.css`, `*.scss` | `docs/standards/coding/css/rules.md` |
+| `*.js`, `*.mjs`, `*.cjs`, `*.jsx` | `docs/standards/coding/javascript/rules.md` |
+| `*.ts`, `*.tsx` | `docs/standards/coding/javascript/rules.md`, `docs/standards/coding/typescript/rules.md` |
+| React web components (`*.jsx`, `*.tsx`) | `docs/standards/coding/react/rules.md` |
+| Angular app files (`src/app/**`, `angular.json`) | `docs/standards/coding/angular/rules.md` |
+| React Native / Expo app | `docs/standards/coding/react/rules.md`, `docs/standards/coding/react-native/rules.md` |
+| New app, folder or project file | `docs/standards/structure/rules.md` |
+| `*.md`, `docs/**` | `docs/standards/documentation/rules.md` |
+| `AGENTS.md`, `CLAUDE.md`, `.claude/**` | `docs/standards/ai-harness/rules.md` |
 
-## Rules
+When a rule applies to your change, cite its ID (e.g. `CS-012`) in explanations and reviews.
 
-1. **Read before writing.** Check `docs/architecture.md` and relevant ADRs before structural changes.
-2. **Plan non-trivial work.** For anything beyond a small fix, write a plan in `docs/plans/` first.
-3. **Record decisions.** New dependency, pattern or architectural choice → new ADR (`/adr`).
-4. **Verify.** Run test and lint; never claim success without running them. Report failures honestly.
-5. **Stay in scope.** Do what the task asks; note other improvements instead of doing them.
-6. **No secrets.** Never read, print or commit `.env*` files or credentials. Use `.env.example`.
-7. **Small, reviewable changes.** Prefer several focused changes over one large one.
-8. **Keep docs in sync.** If behavior, commands or structure change, update the matching doc in the same change.
+## Working rules
+
+- Never run `git commit`, and never stage files (`git add`, `git rm`, `git mv`). The developer commits.
+- End each task with a proposed commit message in the format `type: summary` (see workflow standard).
+- Ask before adding a dependency (package, library, tool).
+- Ask before changing a standard in `docs/standards/`; change `rules.md` and `why.md` together.
+- Never read or print secrets (`.env*`, keys, certificates, `secrets/`).
+- Prefer the simplest change that solves the problem; do not refactor unrelated code.
