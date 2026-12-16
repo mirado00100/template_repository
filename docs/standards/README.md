@@ -28,6 +28,7 @@ All standards serve four principles, defined in [general](general/rules.md):
 ## Stack dependencies
 
 A stack's rules build on the stacks it depends on. Do not delete a stack that a kept stack depends on.
+If react is kept only for react-native, html and css can still be deleted.
 
 | Stack | Depends on |
 |---|---|
@@ -40,7 +41,7 @@ A stack's rules build on the stacks it depends on. Do not delete a stack that a 
 | typescript | javascript |
 | react | typescript, html, css |
 | angular | typescript, html, css |
-| react-native | react, typescript |
+| react-native | react, typescript (not html or css) |
 
 ## How a standard is written
 

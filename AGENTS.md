@@ -31,7 +31,7 @@ Before working on a file, read the standards for its type:
 | `*.js`, `*.mjs`, `*.cjs`, `*.jsx` | `docs/standards/coding/javascript/rules.md` |
 | `*.ts`, `*.tsx` | `docs/standards/coding/javascript/rules.md`, `docs/standards/coding/typescript/rules.md` |
 | React web components (`*.jsx`, `*.tsx`) | `docs/standards/coding/react/rules.md` |
-| Angular files (`*.component.*`, `*.service.ts`, …) | `docs/standards/coding/angular/rules.md` |
+| Angular app files (`src/app/**`, `angular.json`) | `docs/standards/coding/angular/rules.md` |
 | React Native / Expo app | `docs/standards/coding/react/rules.md`, `docs/standards/coding/react-native/rules.md` |
 | New app, folder or project file | `docs/standards/structure/rules.md` |
 | `*.md`, `docs/**` | `docs/standards/documentation/rules.md` |
